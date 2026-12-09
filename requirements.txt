@@ -1,0 +1,22 @@
+# Pinned for reproducibility. Resolved on Python 3.12, macOS arm64, 2026-12-09.
+#
+# rdkit is hard-pinned for a reason: in 2026.9.3 Chem.MurckoDecompose raises
+# "RuntimeError: bad any cast" on every molecule, which silently breaks scaffold
+# splitting — the one thing this study is built on.
+rdkit==2025.3.6
+
+PyTDC==0.3.6
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.18.1
+lightgbm==4.7.0
+shap==0.54.1
+matplotlib==3.11.2
+PyYAML==6.0.4
+requests==2.34.2
+fuzzywuzzy==0.18.0
+
+pytest==9.2.0
+jupyter==1.1.1
+nbconvert==7.17.2

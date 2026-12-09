@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data is downloaded by `make data`, not stored in git.
+data/raw/
+data/processed/
+
+# results/ IS committed: the notebooks read those files, so a fresh clone can
+# reproduce every table and figure of the report without a two-hour run first.

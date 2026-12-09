@@ -1,0 +1,26 @@
+# Every parameter of the study lives here. Nothing is hard-coded in src/.
+seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_path: data/processed/ames_clean.csv
+
+ecfp: {radius: 2, n_bits: 2048}
+
+feature_kinds: [ecfp, maccs, descriptors, ecfp+descriptors]
+
+splits:
+  frac_train: 0.8
+  protocols: [scaffold, random, butina]
+  butina_cutoff: 0.4
+  acyclic_as_singletons: true
+
+cv: {n_splits: 5}
+
+models: [dummy, logreg, knn_tanimoto, rf, lgbm]
+
+bootstrap: {n_resamples: 1000}
+
+threshold: {strategy: max_mcc, target_sensitivity: 0.9}
+
+results_dir: results
